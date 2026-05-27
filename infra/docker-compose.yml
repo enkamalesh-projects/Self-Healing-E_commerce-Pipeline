@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    container_name: ecommerce-api
+    environment:
+      KAFKA_BROKER: kafka:9092
+      KAFKA_INTERNAL_BROKER: kafka:9092
+      FLINK_REST_URL: http://flink-jobmanager:8081
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      LOCALSTACK_ENDPOINT: http://localstack:4566
+      AWS_REGION: us-east-1
+      KAFKA_CONTAINER_NAME: kafka
+      PYTHONPATH: /app
+    ports:
+      - "8001:8001"
+    networks:
+      - platform
+    depends_on:
+      - kafka
+      - dynamodb-local
+      - localstack
+
+networks:
+  platform:
+    external: true

@@ -1,0 +1,17 @@
+﻿venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+*.log
+.vscode/
+.idea/
+node_modules/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+localstack/
+dynamodb/
+kafka-logs/
+infra/flink_jobs/jars/*.jar
